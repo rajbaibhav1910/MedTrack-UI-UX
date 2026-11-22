@@ -1,4 +1,4 @@
-import './MedicationCard.css'
+﻿import './MedicationCard.css'
 
 export default function MedicationCard({ med }) {
   const urgent = med.daysLeft <= 7
@@ -17,7 +17,7 @@ export default function MedicationCard({ med }) {
         </p>
       </div>
 
-      <div className={'med-card-refill' + (urgent ? ' urgent' : '')}>
+      <div className={`med-card-refill${urgent ? ' urgent' : ''}`}>
         <span className="eyebrow">Refill in</span>
         <span className="med-card-days mono-stat">{med.daysLeft}d</span>
       </div>
