@@ -1,8 +1,15 @@
-import { Fragment } from 'react'
+﻿import { Fragment } from 'react'
 import { medications, weekAdherence } from '../data/mockData'
 import './BlisterPackTracker.css'
 
 const days = Object.keys(weekAdherence)
+
+// Map adherence status to display text and CSS class
+const statusConfig = {
+  true: { text: 'taken', class: 'popped' },
+  false: { text: 'missed', class: 'missed' },
+  null: { text: 'upcoming', class: 'upcoming' }
+}
 
 export default function BlisterPackTracker() {
   return (
@@ -29,18 +36,12 @@ export default function BlisterPackTracker() {
             </div>
             {days.map((day) => {
               const status = weekAdherence[day][med.id]
+              const { text: statusText, class: statusClass } = statusConfig[status]
               return (
                 <button
                   key={med.id + day}
-                  className={
-                    'blister-pocket' +
-                    (status === true ? ' popped' : '') +
-                    (status === false ? ' missed' : '') +
-                    (status === null ? ' upcoming' : '')
-                  }
-                  aria-label={`${med.name} on ${day}: ${
-                    status === true ? 'taken' : status === false ? 'missed' : 'upcoming'
-                  }`}
+                  className={`blister-pocket ${statusClass}`}
+                  aria-label={`${med.name} on ${day}: ${statusText}`}
                 >
                   <span className="pocket-pill" />
                 </button>
