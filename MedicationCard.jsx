@@ -18,7 +18,7 @@ export default function MedicationCard({ med }) {
       </div>
 
       <div className={`med-card-refill${urgent ? ' urgent' : ''}`}>
-        <span className="eyebrow">Refill in</span>
+        <span className="eyebrow">Refill in </span>
         <span className="med-card-days mono-stat">{med.daysLeft}d</span>
       </div>
     </div>
